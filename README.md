@@ -20,8 +20,33 @@ If PlainTextReport is useful to you, consider [supporting the project](#support)
 | Formats and culture | Format strings (`"N2"`, `"dd/MM/yyyy"`), `IFormatProvider` and the `Culture` option. See [Culture](#culture) |
 | Custom converters | `IValueConverter` to print any value as you like. See [Custom value converter](#custom-value-converter) |
 | Long values | Truncated with `…` (or a marker of your choice) to fit the report width, or wrapped on more lines. See [Width and truncation](#width-and-truncation) and [Multi-line rows](#multi-line-rows) |
-| Pages | ISO A paper sizes or custom sizes, portrait or landscape, margins, header and footer with placeholders. See [Pages](#pages) |
+| Pages | ISO A and B, US and continuous form paper sizes or custom sizes, portrait or landscape, margins, header and footer with placeholders. See [Pages](#pages) |
 | Output | A string, the lines, the pages, a file, a file for every page, a `Stream` or a `TextWriter`, also asynchronously. See [Generate the report](#generate-the-report) |
+
+## Comparison with the alternatives
+
+PlainTextReport is for **printable text reports with pages**: dot-matrix and thermal printers, plain text e-mail attachments,
+exports for legacy systems, batch logs. For tables in a terminal the console libraries are a better fit.
+
+| Feature | PlainTextReport | Spectre.Console | ConsoleTables | ConsoleTableExt | FastReport.OpenSource |
+|---|---|---|---|---|---|
+| Columns from the model | ✅ lambda expressions, nested and computed | ❌ rows added by hand | ⚠️ all the public properties (`From<T>`) | ⚠️ from a list of objects | ⚠️ data bands in a designed template |
+| Pages (paper size, margins, header and footer, page numbers) | ✅ | ❌ | ❌ | ❌ | ✅ |
+| Totals, groups and subtotals | ✅ | ❌ | ❌ | ❔ | ✅ |
+| Fit a fixed width (truncation, wrapping, percentage widths) | ✅ | ✅ | ❌ | ❔ | n/a |
+| Output to a file, a file for every page, a `Stream` | ✅ | ⚠️ console output, text through a recorder | ⚠️ a string or the console | ⚠️ a string or the console | ✅ exports |
+| Borders, colors and styles | ❌ plain characters only | ✅ many borders, colors, markup | ⚠️ a few formats | ✅ several formats | ✅ graphical |
+| Markdown tables | ❌ | ✅ | ✅ | ✅ | ❌ |
+| Graphical output (PDF, images) and visual designer | ❌ | ❌ | ❌ | ❌ | ✅ |
+| Interactive console (prompts, progress, live updates) | ❌ | ✅ | ❌ | ❌ | ❌ |
+| Community, documentation, Q&A | ❌ small | ✅ very large | ✅ large | ⚠️ medium | ✅ large |
+
+✅ built-in, ⚠️ partial or extra work, ❌ not available, ❔ not verified. Checked on 2026-11-14.
+
+**When to choose something else:** for rich tables in a terminal (borders, colors, live rendering, prompts),
+[Spectre.Console](https://spectreconsole.net/) is the standard; for a quick table of objects printed on the console,
+[ConsoleTables](https://github.com/khalidabuhakmeh/ConsoleTables) or [ConsoleTableExt](https://github.com/minhhungit/ConsoleTableExt)
+are simpler; for graphical reports with a designer and PDF export, [FastReport.OpenSource](https://github.com/FastReports/FastReport).
 
 ## Requirements
 
